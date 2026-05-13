@@ -8,12 +8,12 @@ Acts as the central command hub for the operator to monitor robot status, select
 |---|---|---|
 | **Files** | `GUI.py` | Main interface |
 | | `interaction_node` | ROS2 node backing the GUI |
-| **Published Topics** | `/ee_override_array` | `Int8MultiArray` — gripper state overrides |
-| | `/selected_goal` | `String/JSON` — currently selected block target |
+| **Published Topics** | `/ee_override_array` | `Int8MultiArray` - gripper state overrides |
+| | `/selected_goal` | `String/JSON` - currently selected block target |
 | **Subscribed Topics** | `/camera/camera/color/image_raw` | Live camera feed |
 | | `/robot_state` | Robot status strings |
 | | `/top_layer_state` | Parsed tower JSON data |
-| **Services** | `/estop` | `std_srvs/srv/SetBool` — halts all arm movement |
+| **Services** | `/estop` | `std_srvs/srv/SetBool` - halts all arm movement |
 
 ### Inputs & Outputs
 

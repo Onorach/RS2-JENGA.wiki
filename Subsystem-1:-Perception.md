@@ -1,6 +1,6 @@
 ### Purpose
 
-The eyes of the system, determines the location of the tower, the orientation of its layers as well as block level information such as colour, position and orientation.
+The eyes of the system, determines the location of the tower, the orientation of its layers, as well as block level information such as colour, position and orientation.
 
 ### Key Topics, Services & Files
 
@@ -8,12 +8,18 @@ The eyes of the system, determines the location of the tower, the orientation of
 |---|---|---|
 | **Files** | `play_live.py` | Runner file for live play |
 | | `Play_bag.py` | Runner file for recorded bag file |
-| **Published Topics** | `/ee_override_array` | `Int8MultiArray` - gripper state overrides |
-| | `/selected_goal` | `String/JSON` - currently selected block target |
-| **Subscribed Topics** | `/camera/camera/color/image_raw` | Live camera feed |
-| | `/robot_state` | Robot status strings |
-| | `/top_layer_state` | Parsed tower JSON data |
-| **Services** | `/estop` | `std_srvs/srv/SetBool` - halts all arm movement |
+| | `play_runtime.py` | The main interface and loop |
+| | `perception_config.py` | Easily accesible config variables |
+| | `tower_mask.py` | Creates a mask over teh tower pixels |
+| | `tower_analysis.py` | Tower depth and lateral offset  |
+| | `colour_identification.py` | Classifies pixels depedning on HSV masks |
+| | `grid_generation.py` | Edge/line detection, intersection finding, and cell generation |
+| | `box_percentages.py` | Per-cell colour percentage computation |
+| | `layer_analysis.py` | Layer orientation + block presence, colour and pose |
+| **Published Topics** | `/top_layer_state` | Top layer block state (orientation and colour) |
+| **Subscribed Topics** | `/camera/camera/color/image_raw` | Live RGB camera stream |
+| | `//camera/camera/aligned_depth_to_color/image_raw` | Live aligned depth image |
+| **Services** | (none) | no current services |
 
 ### Inputs & Outputs
 

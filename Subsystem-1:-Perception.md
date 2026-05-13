@@ -16,22 +16,24 @@ The eyes of the system, determines the location of the tower, the orientation of
 | | `grid_generation.py` | Edge/line detection, intersection finding, and cell generation |
 | | `box_percentages.py` | Per-cell colour percentage computation |
 | | `layer_analysis.py` | Layer orientation + block presence, colour and pose |
-| **Published Topics** | `/top_layer_state` | Top layer block state (orientation and colour) |
+| **Published Topics** | `/top_layer_state` | JSON Top layer block state (orientation and colour) |
 | **Subscribed Topics** | `/camera/camera/color/image_raw` | Live RGB camera stream |
-| | `//camera/camera/aligned_depth_to_color/image_raw` | Live aligned depth image |
+| | `/camera/camera/aligned_depth_to_color/image_raw` | Live aligned depth image |
 | **Services** | (none) | no current services |
 
 ### Inputs & Outputs
 
-- **Inputs:** Camera frames, robot status strings, parsed tower JSON data
-- **Outputs:** `/estop` service calls to halt the robot; published arrays for gripper state overrides
+- **Inputs:** RGB frames + aligned depth frames from RealSense topics
+- **Outputs:** `/top_layer_state` JSON state messages
 
 ### Independent Testing
-1. **Preperation** - Ensure the system is running as per "Running the System" on the Home page.
-2. **End-Effector Override** - Click `"Override to closed/opened"` and observe the robot end-effector move in simulation or on the physical arm.
-3. **Camera Feed** - Change something in the camera's field of view and confirm the live feed updates inside the GUI.
-4. **Goal Selection** - Click a block button in the **Next Goal** section and verify the goal position description updates on the GUI.
-5. **Software ESTOP** - Click the ESTOP button and confirm the Robot State reflects the stop and that arm movement has paused in simulation or real life.
+1. **Preperation** - Start the system from the project run instructions, or prepare a valid .bag recording.
+2. **Live Mode** - Run `python3 src/perception/play_live.py` and verify runtime windows appear and update continuously.
+3. **Tower analysis** - Ensure that `TOWER_ANALYSIS = True` in the config file and verify that the terminal printed tower depth and offset are correct using a ruler.
+5. **Tower Structure** - Ensure that `BLOCK_ANALYSIS = True` in the config file and check that either the terminal output or the "layer analysis" window are correct.
+6. **Topic Check** Confirm /top_layer_state publishes valid JSON while the tower is visible.
+7. **Block analysis** - Verify that the terminal printed block depths and offsets are correct using a ruler.
+
 
 ---
 

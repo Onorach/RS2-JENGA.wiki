@@ -29,7 +29,7 @@
 
 ---
 
-## 1. Project Overview
+## 1. Subsystem Overview & Purpose
 
 RS2-JENGA is a ROS 2 workspace for controlling a UR3e robot arm to autonomously play the Jenga block-stacking game. It supports Gazebo simulation and real hardware, with motion planning via MoveIt2 / MoveIt Task Constructor (MTC).
 
@@ -41,8 +41,6 @@ RS2-JENGA is a ROS 2 workspace for controlling a UR3e robot arm to autonomously 
 | `jenga_interfaces` | CMake | Custom ROS 2 action & service message definitions | **Active** |
 | `mtc_jenga_servers` | C++ | MTC action servers (pick/place, extract, probe, arm-ready) | **Active** |
 | `ur3e_controller` | Python | Legacy joint-trajectory control & sim launch files | ⚠️ Not used in current iteration |
-| `perception` | Python | Camera-based block detection and tower analysis | Other team |
-| `interaction_perception` | Python | High-level GUI coordinating perception and planning | Other team |
 
 ---
 
@@ -55,7 +53,6 @@ RS2-JENGA is a ROS 2 workspace for controlling a UR3e robot arm to autonomously 
 | Robot Arm | Universal Robots UR3e | 6-DOF collaborative arm |
 | Gripper | OnRobot RG2 | 2-finger adaptive gripper, connected via URCap |
 | Compute | Ubuntu 22.04 laptop/desktop | Ethernet-connected to robot |
-| Camera | RGB camera | Used by perception subsystem |
 | Network | Gigabit Ethernet | Default robot IP: `192.168.56.101` |
 
 ### 2.2 Software
@@ -171,8 +168,7 @@ source install/setup.bash
 ```bash
 ros2 launch ur_onrobot_control start_robot.launch.py \
   ur_type:=ur3e onrobot_type:=rg2 \
-  robot_ip:=192.168.56.101 \
-  use_fake_hardware:=false \
+  robot_ip:=XXX.XXX.XXX.XXX \
   launch_rviz:=false
 ```
 
@@ -201,31 +197,12 @@ Wait for `You can start planning now!` in the terminal before proceeding.
 
 ```bash
 source ~/ros2_ws/install/setup.bash
-ros2 launch motion_planning motion_planning.launch.py \
-  planner:=mtc \
-  mtc_server_mode:=single_pose \
-  joint_trajectory_action:=/scaled_joint_trajectory_controller/follow_joint_trajectory \
-  publish_world_to_base_tf:=true \
-  base_height:=0.0 \
-  base_yaw:=0.0
+ros2 launch motion_planning motion_planning.launch.py
 ```
 
 ---
 
-### 4.2 One-Command Bringup (Recommended)
-
-After configuring the hardware parameters in `ur_onrobot_mtc_bringup.launch.py`:
-
-```bash
-source ~/ros2_ws/install/setup.bash
-ros2 launch motion_planning ur_onrobot_mtc_bringup.launch.py
-```
-
-Key arguments to set: `use_fake_hardware`, `robot_ip`, `base_height`, `base_yaw`, `motion_planning_delay_sec`.
-
----
-
-### 4.3 Real Robot Startup Procedure (Teach Pendant)
+### 4.2 Real Robot Startup Procedure (Teach Pendant)
 
 1. Press the red power button (bottom-left). If first time, confirm the configuration.
 2. Press **On**, then **Start** once available.
@@ -241,13 +218,12 @@ Key arguments to set: `use_fake_hardware`, `robot_ip`, `base_height`, `base_yaw`
 
 ---
 
-### 4.4 Running the Full Jenga Tower Sequence
+### 4.3 Running the Full Jenga Tower Sequence
 
 Once all three terminals are running, start the 18-step pick-and-place sequence (6 layers × 3 blocks):
 
 ```bash
-ros2 run motion_planning jenga_tower_mtc_sequencer \
-  --ros-args -p pre_wait_sec:=8.0
+ros2 run motion_planning jenga_tower_mtc_sequencer
 ```
 
 Block positions are read from [`config/jenga_tower_mtc_layout.yaml`](../src/motion_planning/config/jenga_tower_mtc_layout.yaml).
@@ -256,13 +232,13 @@ Block positions are read from [`config/jenga_tower_mtc_layout.yaml`](../src/moti
 
 ---
 
-### 4.5 Single Block Extract-to-Top
+### 4.4 Single Block Extract-to-Top
 
 To extract a middle block and re-place it on top of the tower (e.g. block 5):
 
 ```bash
 ros2 run motion_planning jenga_extract_middle_to_top_sequencer \
-  --ros-args -p block_id:=block_05
+  --ros-args -p block_id:=5
 ```
 
 The sequencer reads the block's current pose from the MoveIt planning scene (`/monitored_planning_scene`), computes the next free top slot, and runs: arm-ready → extract-middle → pick+place → arm-ready.

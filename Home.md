@@ -113,6 +113,13 @@ ros2 launch ur_onrobot_moveit_config ur_onrobot_moveit.launch.py \
 
 Wait for You can start planning now! in the terminal before proceeding.
 
+Terminal 3 — Motion planning stack (MTC servers + exclusion zones + e-stop)
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 launch motion_planning motion_planning.launch.py
+```
+
 ### Expected Outcome
 
 The GUI will launch with a banner titled **"JENGA Tower Interface"**, displaying:

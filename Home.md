@@ -83,7 +83,7 @@ Three-Terminal Method
 
 Terminal 1 — Robot driver
 
-Real hardware (complete [Section 4.3](https://github.com/Onorach/RS2-JENGA/wiki/Subsystem-2:-Motion-Planning-&-Control#43-real-robot-startup-procedure-teach-pendant) first):
+Real hardware:
 
 ```bash
 ros2 launch ur_onrobot_control start_robot.launch.py \

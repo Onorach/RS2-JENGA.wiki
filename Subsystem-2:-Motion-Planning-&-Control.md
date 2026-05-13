@@ -32,7 +32,7 @@ The motion planning & control subsystem constitutes the trajectory pathfinding a
 
 | Package | Language | Role | Status |
 |---|---|---|---|
-| `motion_planning` | Python | High-level sequencers, planning scene, exclusion zones, GUI | **Active** |
+| `motion_planning` | Python | High-level sequencers, planning scene, exclusion zones | **Active** |
 | `jenga_interfaces` | CMake | Custom ROS 2 action & service message definitions | **Active** |
 | `mtc_jenga_servers` | C++ | MTC action servers (pick/place, extract, probe, arm-ready) | **Active** |
 | `ur3e_controller` | Python | Legacy joint-trajectory control & sim launch files | ⚠️ Not used in current iteration |

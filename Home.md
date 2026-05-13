@@ -121,12 +121,16 @@ ros2 launch motion_planning motion_planning.launch.py
 ```
 
 ### Expected Outcome
+#### Sub-system 1
 
+#### Sub-system 2
+
+Robot control, visualisation, and motion planning nodes will activate allowing for movement commands and motion planning requests to be passed to the robot.
+
+#### Sub-system 3
 The GUI will launch with a banner titled **"JENGA Tower Interface"**, displaying:
 - A live colour camera feed
 - A robot state string (defaults to `"No Robot State received"`)
 - A sidebar containing **Gripper Overrides**, **Next Goal** selection, and the **ESTOP** button
-
-Robot control, visualisation, and motion planning nodes will activate allowing for movement commands and motion planning requests to be passed to the robot.
 
 ---

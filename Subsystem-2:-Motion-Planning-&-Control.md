@@ -411,11 +411,11 @@ ros2 run motion_planning mtc_action_client
 
 # Extract middle block (block 5)
 ros2 run motion_planning test_mtc_extract_middle \
-  --ros-args -p block_id:=block_05
+  --ros-args -p block_index:=5
 
 # Extract middle block (protruded variant)
 ros2 run motion_planning test_mtc_extract_middle_protruded \
-  --ros-args -p block_id:=block_05
+  --ros-args -p block_index:=5 -p protrude_distance_m:=0.02
 
 # Probe block 3
 ros2 run motion_planning test_mtc_probe_block \

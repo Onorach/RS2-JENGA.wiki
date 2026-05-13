@@ -1,33 +1,88 @@
-Welcome to the RS2-JENGA wiki!
+# Project JENGA: The Robotic Solver
 
-Project overview
+## Overview
 
-    One to two sentences describing its purpose
-    Key features / subsystem list
+Project JENGA addresses two classic frustrations: finding a worthy Jenga opponent and enduring the tedious rebuild after every game. The solution pairs an Intel RealSense RGB-D camera with a UR3/UR3e collaborative robot to perceive, pick, and place blocks with precision — no human interaction required.
 
-Dependencies
+---
 
-    Hardware (parts list or Bill of Materials)
-    Computing Specs (if relevant)
-    Software (additional libraries that are not included in the installation steps, ROS version, MATLAB, etc.)
+## Key Features / Subsystems
 
-Installation
+| Subsystem | Description |
+|---|---|
+| **Subsystem 1 — Perception and Mapping** | Accurately perceives Jenga block locations and the overall tower structure using a RealSense camera. |
+| **Subsystem 2 — Motion Planning and Control** | Plans safe robot paths to ensure movement does not destabilise or collapse the tower. |
+| **Subsystem 3 — Interaction and Execution** | Provides operator control via a GUI, including robot state monitoring, target block selection, and safety overrides. |
 
-    Hardware (custom end-effector, environment, work area, etc.)
-    Software (step-by-step commands: git clone, rosdep, build, etc.)
+---
 
-Running the system
+## Dependencies
 
-    Launch command / GUI
-    Expected outcome (with screenshots, pictures)
+### Hardware
 
-Subsystem specifics
+- **Robot:** UR3 / UR3e Collaborative Robot
+- **Camera:** Intel RealSense Camera
+- **Gripper:** OnRobot Gripper
+- **Miscellaneous:** Ethernet cable, Jenga game set, and a laptop with an Ethernet port
 
-    Purpose
-    Key topics / services / files / nodes
-    Inputs and outputs
-    How to run or test the subsystem independently
-    Configurable settings or important parameters
-    Known limitations or assumptions
+### Software
 
-Troubleshooting & FAQs
+- **Operating System:** Linux
+- **Robotic Framework:** ROS2 (Humble)
+- **Version Control:** GitHub
+- **Libraries:** `Tkinter`, `OpenCV`, `CvBridge`, `PIL/Pillow`, `std_srvs`
+
+---
+
+## Installation
+
+### Hardware Setup
+
+1. Mount the Intel RealSense Camera using the bracket to achieve a 3rd-person viewing position overlooking the work area.
+2. Attach the OnRobot Gripper to the end of the UR3/UR3e robot arm.
+3. Connect the robot to the laptop via Ethernet cable.
+
+### Software Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/Onorach/RS2-JENGA.git
+cd RS2-JENGA
+
+# Install dependencies and build
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install
+source install/setup.bash
+```
+
+---
+
+## Running the System
+
+Each command below must be run in a **separate terminal** after sourcing the workspace (`source install/setup.bash`).
+
+**Step 1 — Launch the RealSense Camera Node:**
+```bash
+ros2 launch realsense2_camera rs_launch.py \
+  depth_module.depth_profile:=640x480x30 \
+  rgb_camera.color_profile:=640x480x30
+```
+
+**Step 2 — Launch Vision Processing (Perception):**
+```bash
+python3 src/perception/play_live.py
+```
+
+**Step 3 — Launch the JENGA Interface (GUI):**
+```bash
+python3 src/interaction_execution/GUI.py
+```
+
+### Expected Outcome
+
+The GUI will launch with a banner titled **"JENGA Tower Interface"**, displaying:
+- A live colour camera feed
+- A robot state string (defaults to `"No Robot State received"`)
+- A sidebar containing **Gripper Overrides**, **Next Goal** selection, and the **ESTOP** button
+
+---

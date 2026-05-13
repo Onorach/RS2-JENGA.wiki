@@ -21,11 +21,11 @@ Acts as the central command hub for the operator to monitor robot status, select
 - **Outputs:** `/estop` service calls to halt the robot; published arrays for gripper state overrides
 
 ### Independent Testing
-Preperation: Ensure the system is running as per "Running the System" on the Home page.
-1. **End-Effector Override** — Click `"Override to closed/opened"` and observe the robot end-effector move in simulation or on the physical arm.
-2. **Camera Feed** — Change something in the camera's field of view and confirm the live feed updates inside the GUI.
-3. **Goal Selection** — Click a block button in the **Next Goal** section and verify the goal position description updates on the GUI.
-4. **Software ESTOP** — Click the ESTOP button and confirm the Robot State reflects the stop and that arm movement has paused in simulation or real life.
+1. **Preperation** - Ensure the system is running as per "Running the System" on the Home page.
+2. **End-Effector Override** - Click `"Override to closed/opened"` and observe the robot end-effector move in simulation or on the physical arm.
+3. **Camera Feed** - Change something in the camera's field of view and confirm the live feed updates inside the GUI.
+4. **Goal Selection** - Click a block button in the **Next Goal** section and verify the goal position description updates on the GUI.
+5. **Software ESTOP** - Click the ESTOP button and confirm the Robot State reflects the stop and that arm movement has paused in simulation or real life.
 
 ---
 

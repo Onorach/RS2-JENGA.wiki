@@ -1,5 +1,3 @@
-# Motion Planning & Control
-
 > **Subsystem owner:** Motion Planning & Control
 > **Packages:** [`motion_planning`](#package-motion_planning) · [`jenga_interfaces`](#package-jenga_interfaces) · [`mtc_jenga_servers`](#package-mtc_jenga_servers)
 > **Robot:** UR3e + OnRobot RG2 · **Middleware:** ROS 2 Humble · **Planner:** MoveIt2 + MoveIt Task Constructor

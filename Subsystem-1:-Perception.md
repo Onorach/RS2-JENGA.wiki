@@ -10,7 +10,7 @@ The eyes of the system, determines the location of the tower, the orientation of
 | | `Play_bag.py` | Runner file for recorded bag file |
 | | `play_runtime.py` | The main interface and loop |
 | | `perception_config.py` | Easily accesible config variables |
-| | `tower_mask.py` | Creates a mask over teh tower pixels |
+| | `tower_mask.py` | Creates a mask over the tower pixels |
 | | `tower_analysis.py` | Tower depth and lateral offset  |
 | | `colour_identification.py` | Classifies pixels depedning on HSV masks |
 | | `grid_generation.py` | Edge/line detection, intersection finding, and cell generation |
@@ -50,6 +50,6 @@ The rest of the value shouldn't need to be edited, but we've added comments to h
 
 ### Known Limitations
 
-- **Environment Setup:** Certain environmental factors will affect the functionality of the subsystem. A low saturation and brightness background is required, such as black paper. A low light must be shone on one side of teh tower to create a shadow across the centre line of the tower without over exposing the image. A low saturation ground is also recommended; however can be fixed with tuning.
+- **Environment Setup:** Certain environmental factors will affect the functionality of the subsystem. A low saturation and brightness background is required, such as black paper. A low light must be shone on one side of the tower to create a shadow across the centre line without overexposing the image. A low saturation ground is also recommended; however can be fixed with tuning.
 - **Tower centring:** After starting the code in a new environment for the first time, the tower may not be perfectly in the search area. Use the "Live + grid" window to observe this and change the `SEARCH_AREA` config to adjust.
 - **Colour Tuning:** Also, in a new environment, the values for the tower mask and block HSV ranges may be a little off. Try to edit these and relaunch the code, looking at "Tower finder" and Colour mask" windows to fine tune.

@@ -34,6 +34,17 @@ The eyes of the system, determines the location of the tower, the orientation of
 6. **Topic Check** Confirm /top_layer_state publishes valid JSON while the tower is visible.
 7. **Block analysis** - Verify that the terminal printed block depths and offsets are correct using a ruler.
 
+### Configuration Settings
+
+There are many settings in perception_config.py; most of them have been solidified, however, some may require changing
+
+- **TOWER_ANALYSIS/BLOCK_ANALYSIS:** These are toggles for enabling the tower analysis or block analysis parts of the code, or both!
+- **SEARCH_AREA:** Defines the search area of the camera's feed. The values are :(centre_x, centre_y, percentage_width, percentage_height).
+- **HSV_RANGES:** This defines the HSV masks for the identification of each colour and may have to be edited in a new environment.
+- **TOWER_MASK_SAT_MIN:** Defines the minimum saturation a pixel must have to be added to the tower mask.
+- **TOWER_MASK_BRIGHTNESS_MIN:** Defines the minimum brightness a pixel must have to be added to the tower mask.
+
+The rest of the value shouldn't need to be edited, but we've added comments to help if they do.
 
 ---
 

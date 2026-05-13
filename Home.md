@@ -78,11 +78,48 @@ python3 src/perception/play_live.py
 python3 src/interaction_execution/GUI.py
 ```
 
+**Step 4 - Launch robot control, visualisation, and motion planning:**
+Three-Terminal Method
+
+Terminal 1 — Robot driver
+
+Real hardware (complete [Section 4.3](https://github.com/Onorach/RS2-JENGA/wiki/Subsystem-2:-Motion-Planning-&-Control#43-real-robot-startup-procedure-teach-pendant) first):
+
+```bash
+ros2 launch ur_onrobot_control start_robot.launch.py \
+  ur_type:=ur3e onrobot_type:=rg2 \
+  robot_ip:=XXX.XXX.XXX.XXX \
+  launch_rviz:=false
+```
+
+Simulation / mock hardware:
+
+```bash
+ros2 launch ur_onrobot_control start_robot.launch.py \
+  ur_type:=ur3e onrobot_type:=rg2 \
+  use_fake_hardware:=true \
+  launch_rviz:=false
+```
+
+Terminal 2 — MoveIt2 (move_group + RViz)
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 launch ur_onrobot_moveit_config ur_onrobot_moveit.launch.py \
+  ur_type:=ur3e onrobot_type:=rg2 \
+  launch_rviz:=true \
+  launch_servo:=false
+```
+
+Wait for You can start planning now! in the terminal before proceeding.
+
 ### Expected Outcome
 
 The GUI will launch with a banner titled **"JENGA Tower Interface"**, displaying:
 - A live colour camera feed
 - A robot state string (defaults to `"No Robot State received"`)
 - A sidebar containing **Gripper Overrides**, **Next Goal** selection, and the **ESTOP** button
+
+Robot control, visualisation, and motion planning nodes will activate allowing for movement commands and motion planning requests to be passed to the robot.
 
 ---

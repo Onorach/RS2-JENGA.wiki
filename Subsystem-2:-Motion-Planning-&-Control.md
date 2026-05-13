@@ -48,7 +48,7 @@ The motion planning & control subsystem constitutes the trajectory pathfinding a
 | Robot Arm | Universal Robots UR3e | 6-DOF collaborative arm |
 | Gripper | OnRobot RG2 | 2-finger adaptive gripper, connected via URCap |
 | Compute | Ubuntu 22.04 laptop/desktop | Ethernet-connected to robot |
-| Network | Gigabit Ethernet | Default robot IP: `192.168.56.101` |
+| Network | Gigabit Ethernet |  |
 
 ### 2.2 Software
 

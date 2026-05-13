@@ -30,7 +30,7 @@ Project JENGA addresses two classic frustrations: finding a worthy Jenga opponen
 - **Operating System:** Linux
 - **Robotic Framework:** ROS2 (Humble)
 - **Version Control:** GitHub
-- **Libraries:** `Tkinter`, `OpenCV`, `CvBridge`, `PIL/Pillow`, `std_srvs`
+- **Python Libraries:** `Tkinter`, `OpenCV`, `CvBridge`, `PIL/Pillow`, `std_srvs`, `pyrealsense2`, `realsense2_camera`
 
 ---
 

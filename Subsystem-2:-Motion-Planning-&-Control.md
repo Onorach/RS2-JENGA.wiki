@@ -6,7 +6,7 @@
 
 ## Table of Contents
 
-1. [Project Overview](#1-project-overview)
+1. [Subsystem Overview](#1-subsystem-overview)
 2. [Dependencies](#2-dependencies)
    - [Hardware](#21-hardware)
    - [Software](#22-software)
@@ -24,9 +24,9 @@
 
 ---
 
-## 1. Subsystem Overview & Purpose
+## 1. Subsystem Overview
 
-RS2-JENGA is a ROS 2 workspace for controlling a UR3e robot arm to autonomously play the Jenga block-stacking game. It supports Gazebo simulation and real hardware, with motion planning via MoveIt2 / MoveIt Task Constructor (MTC).
+The motion planning & control subsystem constitutes the trajectory pathfinding and execution core of the project. It supports Gazebo simulation and real hardware, with motion planning via MoveIt2 / MoveIt Task Constructor (MTC).
 
 ### Subsystem Map
 

@@ -29,7 +29,7 @@ Acts as the central command hub for the operator to monitor robot status, select
 
 ---
 
-## Known Limitations
+### Known Limitations
 
 - **Service Dependency:** The ESTOP button will report `"Service not available"` if the motion control node providing the `/estop` server is not running.
 - **USB 3.0 Requirement:** High-resolution RealSense streams require a USB 3.0 connection to avoid frame drop timeouts.

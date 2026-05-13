@@ -39,7 +39,7 @@ The eyes of the system, determines the location of the tower, the orientation of
 There are many settings in perception_config.py; most of them have been solidified, however, some may require changing
 
 - **TOWER_ANALYSIS/BLOCK_ANALYSIS:** These are toggles for enabling the tower analysis or block analysis parts of the code, or both!
-- **SEARCH_AREA:** Defines the search area of the camera's feed. The values are :(centre_x, centre_y, percentage_width, percentage_height).
+- **SEARCH_AREA:** Defines the search area of the camera's feed. The values are: (centre_x, centre_y, percentage_width, percentage_height).
 - **HSV_RANGES:** This defines the HSV masks for the identification of each colour and may have to be edited in a new environment.
 - **TOWER_MASK_SAT_MIN:** Defines the minimum saturation a pixel must have to be added to the tower mask.
 - **TOWER_MASK_BRIGHTNESS_MIN:** Defines the minimum brightness a pixel must have to be added to the tower mask.
@@ -50,6 +50,6 @@ The rest of the value shouldn't need to be edited, but we've added comments to h
 
 ### Known Limitations
 
-- **Environment Setup:** Certain environmental factors will affect the functionality of the subsystem. A low saturation background, preferably black, is required. A low light must be shone on one side of teh tower to create a shadow across the centre line of the tower without over exposing the image. A low saturation ground is also recommended; however can be fixed with tuning.
+- **Environment Setup:** Certain environmental factors will affect the functionality of the subsystem. A low saturation and brightness background is required, such as black paper. A low light must be shone on one side of teh tower to create a shadow across the centre line of the tower without over exposing the image. A low saturation ground is also recommended; however can be fixed with tuning.
 - **Tower centring:** After starting the code in a new environment for the first time, the tower may not be perfectly in the search area. Use the "Live + grid" window to observe this and change the `SEARCH_AREA` config to adjust.
 - **Colour Tuning:** Also, in a new environment, the values for the tower mask and block HSV ranges may be a little off. Try to edit these and relaunch the code, looking at "Tower finder" and Colour mask" windows to fine tune.

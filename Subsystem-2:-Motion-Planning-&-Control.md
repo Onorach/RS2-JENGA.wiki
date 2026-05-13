@@ -77,89 +77,9 @@ RS2-JENGA is a ROS 2 workspace for controlling a UR3e robot arm to autonomously 
 
 ---
 
-## 3. Installation
+## 3. Running the System
 
-### 3.1 Hardware Setup
-
-- **Mounting:** Mount the UR3e on a stable surface and record its height above the world frame. This becomes `base_height` in the launch arguments (default `0.0` — adjust if the robot is elevated).
-- **Gripper:** Attach the OnRobot RG2 and install the OnRobot URCap on the teach pendant.
-- **Network:** Connect the laptop and UR3e to the same subnet. The default robot IP is `192.168.56.101`; update launch arguments if different.
-- **Workspace:** Place the Jenga tower and block stock within the workspace boundaries defined in [`ur3e_workspace.yaml`](../src/motion_planning/config/ur3e_workspace.yaml).
-
-### 3.2 Software Installation
-
-**Step 1 — Install ROS 2 Humble**
-
-Follow the [official Ubuntu install guide](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html), then:
-
-```bash
-echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-```
-
-**Step 2 — Install MoveIt2 and MTC**
-
-```bash
-sudo apt install -y \
-  ros-humble-moveit \
-  ros-humble-moveit-task-constructor-core \
-  ros-humble-moveit-task-constructor-msgs
-```
-
-**Step 3 — Clone the workspace**
-
-```bash
-mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-git clone https://github.com/Onorach/RS2-JENGA.git .
-
-# Also clone ur_onrobot_control and ur_onrobot_moveit_config into src/
-# (obtain from your team's repository)
-```
-
-**Step 4 — Install Python and system dependencies**
-
-```bash
-sudo apt install -y \
-  python3-pykdl python3-yaml python3-numpy \
-  ros-humble-kdl-parser-py \
-  ros-humble-urdf-parser-py \
-  ros-humble-tf2-geometry-msgs \
-  ros-humble-ur-robot-driver
-```
-
-**Step 5 — Install ROS dependencies**
-
-```bash
-cd ~/ros2_ws
-rosdep update
-rosdep install --from-paths src --ignore-src -r -y
-```
-
-**Step 6 — Build**
-
-Build in dependency order:
-
-```bash
-cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
-
-colcon build --packages-select \
-  jenga_interfaces \
-  mtc_jenga_servers \
-  motion_planning \
-  ur_onrobot_control \
-  ur_onrobot_moveit_config
-
-source install/setup.bash
-```
-
-> **Tip:** Add `source ~/ros2_ws/install/setup.bash` to `~/.bashrc` so you don't have to source it each session.
-
----
-
-## 4. Running the System
-
-### 4.1 Three-Terminal Method
+### 3.1 Three-Terminal Method
 
 **Terminal 1 — Robot driver**
 
@@ -202,7 +122,7 @@ ros2 launch motion_planning motion_planning.launch.py
 
 ---
 
-### 4.2 Real Robot Startup Procedure (Teach Pendant)
+### 3.2 Real Robot Startup Procedure (Teach Pendant)
 
 1. Press the red power button (bottom-left). If first time, confirm the configuration.
 2. Press **On**, then **Start** once available.
@@ -218,7 +138,7 @@ ros2 launch motion_planning motion_planning.launch.py
 
 ---
 
-### 4.3 Running the Full Jenga Tower Sequence
+### 3.3 Running the Full Jenga Tower Sequence
 
 Once all three terminals are running, start the 18-step pick-and-place sequence (6 layers × 3 blocks):
 
@@ -232,7 +152,7 @@ Block positions are read from [`config/jenga_tower_mtc_layout.yaml`](../src/moti
 
 ---
 
-### 4.4 Single Block Extract-to-Top
+### 3.4 Single Block Extract-to-Top
 
 To extract a middle block and re-place it on top of the tower (e.g. block 5):
 
@@ -245,7 +165,7 @@ The sequencer reads the block's current pose from the MoveIt planning scene (`/m
 
 ---
 
-## 5. Subsystem Specifics
+## 4. Subsystem Specifics
 
 ---
 

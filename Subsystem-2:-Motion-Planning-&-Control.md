@@ -239,7 +239,7 @@ These are available for debugging individual servers but are not used in normal 
 
 ### Package: `motion_planning`
 
-**Purpose:** Python package containing the high-level sequencers, planning scene management, exclusion zones, configuration, and operator GUI. This is the primary package for the current iteration of the subsystem.
+**Purpose:** Python package containing the high-level sequencers, planning scene management, exclusion zones, and configuration. This is the primary package for the current iteration of the subsystem.
 
 #### Active Nodes
 
@@ -249,7 +249,6 @@ These are available for debugging individual servers but are not used in normal 
 | `jenga_extract_middle_to_top_sequencer` | `jenga_extract_middle_to_top_sequencer:main` | arm-ready → extract-middle → pick+place to tower top; reads block pose from planning scene |
 | `jenga_blocks_scene` | `jenga_blocks_scene:main` | Publishes Jenga block collision objects to MoveIt planning scene (stock or assembled tower layout) |
 | `exclusion_zones_node` | `exclusion_zones_loader:main` | Loads exclusion zones (boxes/spheres) from YAML into the MoveIt planning scene |
-| `robot_gui` | `robot_gui:main` | Operator GUI for manual control and monitoring |
 | `mtc_action_client` | `mtc_action_client:main` | Thin smoke-test client for `JengaPickPlace` |
 
 #### Legacy / Unused Nodes

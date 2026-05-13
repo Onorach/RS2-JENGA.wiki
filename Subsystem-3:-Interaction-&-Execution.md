@@ -1,5 +1,3 @@
-## Subsystem 3: Interaction and Execution
-
 ### Purpose
 
 Acts as the central command hub for the operator to monitor robot status, select the next target block, and trigger emergency stops.

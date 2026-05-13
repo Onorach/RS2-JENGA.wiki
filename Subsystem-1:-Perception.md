@@ -27,7 +27,7 @@ The eyes of the system, determines the location of the tower, the orientation of
 - **Outputs:** `/top_layer_state` JSON state messages
 
 ### Independent Testing
-1. **Preperation** - Start the system from the project run instructions, or prepare a valid .bag recording.
+1. **Preperation** - Start the system from the project run instructions.
 2. **Live Mode** - Run `python3 src/perception/play_live.py` and verify runtime windows appear and update continuously.
 3. **Tower analysis** - Ensure that `TOWER_ANALYSIS = True` in the config file and verify that the terminal printed tower depth and offset are correct using a ruler.
 5. **Tower Structure** - Ensure that `BLOCK_ANALYSIS = True` in the config file and check that either the terminal output or the "layer analysis" window are correct.
@@ -39,5 +39,6 @@ The eyes of the system, determines the location of the tower, the orientation of
 
 ### Known Limitations
 
-- **Service Dependency:** The ESTOP button will report `"Service not available"` if the motion control node providing the `/estop` server is not running.
-- **USB 3.0 Requirement:** High-resolution RealSense streams require a USB 3.0 connection to avoid frame drop timeouts.
+- **Environment Setup:** Certain environmental factors will affect the functionality of the subsystem. A low saturation background, preferably black, is required. A low light must be shone on one side of teh tower to create a shadow across the centre line of the tower without over exposing the image. A low saturation ground is also recommended; however can be fixed with tuning.
+- **Tower centring:** After starting the code in a new environment for the first time, the tower may not be perfectly in the search area. Use the "Live + grid" window to observe this and change the `SEARCH_AREA` config to adjust.
+- **Colour Tuning:** Also, in a new environment, the values for the tower mask and block HSV ranges may be a little off. Try to edit these and relaunch the code, looking at "Tower finder" and Colour mask" windows to fine tune.

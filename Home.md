@@ -63,9 +63,9 @@ Each command below must be run in a **separate terminal** after sourcing the wor
 
 **Step 1 — Launch the RealSense Camera Node:**
 ```bash
-ros2 launch realsense2_camera rs_launch.py \
-  depth_module.depth_profile:=640x480x30 \
-  rgb_camera.color_profile:=640x480x30
+ros2 launch realsense2_camera rs_launch.py 
+align_depth.enable:=true  
+json_file_path:="'home/talis/src/RS2-JENGA/src/perception/camera_files/Settings/Low_Contrast.json'"
 ```
 
 **Step 2 — Launch Vision Processing (Perception):**

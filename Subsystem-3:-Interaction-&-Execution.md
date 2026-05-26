@@ -40,12 +40,12 @@ Acts as the central command hub for the operator to monitor robot status, select
 #Shutdown GUI
 Press the x in the top right corner of the GUI Panel
 
-##Option 1
-#Restrict to localhost
+**Option 1**
+Restrict to localhost
 ```bash
 export ROS_LOCALHOST_ONLY=1
 python3 src/interaction_execution/GUI.py
 ```
-##Option 2
-#Turn off Internet Connection
+**Option 2**
+Turn off Internet Connection
 Select your internet connection and turn off any internet connection

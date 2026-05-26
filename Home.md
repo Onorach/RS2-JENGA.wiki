@@ -75,6 +75,7 @@ python3 src/perception/play_live.py
 
 **Step 3 — Launch the JENGA Interface (GUI):**
 ```bash
+source install/setup.bash
 python3 src/interaction_execution/GUI.py
 ```
 

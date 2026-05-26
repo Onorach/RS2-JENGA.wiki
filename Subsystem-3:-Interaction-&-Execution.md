@@ -36,8 +36,8 @@ Acts as the central command hub for the operator to monitor robot status, select
 
 ### Trouble Shooting
 
-- **Sequence size exceeds remaining buffer:** 
---**Shutdown GUI**
+**Sequence size exceeds remaining buffer:** 
+**Shutdown GUI**
 Press the x in the top right corner of the GUI Panel
 
 **Option 1**

@@ -37,24 +37,15 @@ Acts as the central command hub for the operator to monitor robot status, select
 ### Trouble Shooting
 
 - **Sequence size exceeds remaining buffer:** 
-Shutdown GUI
+#Shutdown GUI
+Press the x in the top right corner of the GUI Panel
 
-Clear Lingering Background Processes
+##Option 1
+#Restrict to localhost
 ```bash
-killall -9 ros2 rclcpp_daemon python3
-pkill -f mtc_jenga_servers
-```
-
-Flush the ROS 2 Daemon Cache
-```bash
-ros2 daemon stop
-ros2 daemon start
-```
-
-Relaunch
-```bash
-cd ~/RS2-JENGA
-source /opt/ros/humble/setup.bash
-source install/setup.bash
+export ROS_LOCALHOST_ONLY=1
 python3 src/interaction_execution/GUI.py
 ```
+##Option 2
+#Turn off Internet Connection
+Select your internet connection and turn off any internet connection

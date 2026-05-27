@@ -47,13 +47,23 @@ The eyes of the system, detecting and tracking the Jenga tower through colour an
   - Topple status JSON (`/tower_topple_status`)
 
 ### Independent Testing
-1. **Preperation** - Start the system from the project run instructions. - Set up a light near the camera directed at one face of the tower- run `bash source install/setup.bash`
-2. **Live Mode** - Run `python3 src/perception/play_live.py --setup` and alter settings as required.- Then run `python3 src/perception/play_live.py` and press the space bar when ready to recalulate the grid around the tower/
-3. **Tower analysis** - Ensure that `TOWER_ANALYSIS = True` in the config file and verify that the terminal printed tower depth and offset are correct using a ruler.
-5. **Tower Structure** - Ensure that `BLOCK_ANALYSIS = True` in the config file and check that either the terminal output or the "layer analysis" window are correct.
-6. **Topic Check** Confirm /top_layer_state publishes valid JSON while the tower is visible.
-7. **Block analysis** - Verify that the terminal printed block depths and offsets are correct using a ruler.
-8. **Topple status test (if probe logic active)**- Run `ros2 topic echo /tower_topple_status`.
+1. **Preperation** 
+   - Start the system from the project run instructions. 
+   - Set up a light near the camera directed at one face of the tower
+   - Run `bash source install/setup.bash`
+2. **Live Mode** 
+   - Run `python3 src/perception/play_live.py --setup` and alter settings as required.
+   - Then run `python3 src/perception/play_live.py` and press the space bar when ready to recalulate the grid around the tower/
+3. **Tower analysis** 
+   - Ensure that `TOWER_ANALYSIS = True` in the config file and verify that the terminal printed tower depth and offset are correct using a ruler.
+5. **Tower Structure** 
+  - Ensure that `BLOCK_ANALYSIS = True` in the config file and check that either the terminal output or the "layer analysis" window are correct.
+6. **Topic Check** 
+   - Confirm /top_layer_state publishes valid JSON while the tower is visible.
+7. **Block analysis** 
+   - Verify that the terminal printed block depths and offsets are correct using a ruler.
+8. **Topple status test (if probe logic active)**
+   - Run `ros2 topic echo /tower_topple_status`.
    - Expected: status/result JSON messages appear when probe decision logic triggers.
 
 
@@ -67,12 +77,12 @@ There are many settings in perception_config.py; most of them have been solidifi
 - **TOWER_MASK_SAT_MIN:** Defines the minimum saturation a pixel must have to be added to the tower mask.
 - **TOWER_MASK_BRIGHTNESS_MIN:** Defines the minimum brightness a pixel must have to be added to the tower mask.
 
-The rest of the value shouldn't need to be edited, but we've added comments to help if they do.
+Config items such as these are configurable with --setup prefixes
 
 ---
 
 ### Known Limitations
 
 - **Environment Setup:** Certain environmental factors will affect the functionality of the subsystem. A low saturation and brightness background is required, such as black paper. A low light must be shone on one side of the tower to create a shadow across the centre line without overexposing the image. A low saturation ground is also recommended; however can be fixed with tuning.
-- **Tower centring:** After starting the code in a new environment for the first time, the tower may not be perfectly in the search area. Use the "Live + grid" window to observe this and change the `SEARCH_AREA` config to adjust.
-- **Colour Tuning:** Also, in a new environment, the values for the tower mask and block HSV ranges may be a little off. Try to edit these and relaunch the code, looking at "Tower finder" and Colour mask" windows to fine tune.
+- **Recofiguring:** Almost all new environments will need to be reconfigured via --setup. Please ensure that the tower fits closely to the edges of the search area. ensure colours are visible and accurate, and that canny images are not too noisy. 
+- **Reflections:** Reflections, glare, and overexposure can degrade segmentation and pose accuracy.

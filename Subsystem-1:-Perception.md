@@ -1,6 +1,6 @@
 ### Purpose
 
-The eyes of the system, determines the location of the tower, the orientation of its layers, as well as block level information such as colour, position and orientation.
+The eyes of the system, detecting and tracking the Jenga tower through colour and depth images. The Perception subsystem determines the location of the tower, the orientation of its layers, as well as block-level information such as colour, block_id, centroid and pose in the global frame. This subsystem is also capable of detecting whether probing a block will make the tower topple.
 
 ### Key Topics, Services & Files
 

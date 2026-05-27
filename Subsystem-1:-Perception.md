@@ -2,6 +2,7 @@
 
 The eyes of the system, detecting and tracking the Jenga tower through colour and depth images. The Perception subsystem determines the location of the tower, the orientation of its layers, as well as block-level information such as colour, block_id, centroid and pose in the global frame. This subsystem is also capable of detecting whether probing a block will make the tower topple.
 
+
 ### Key Topics, Services & Files
 
 | Type | Name | Detail |
@@ -35,6 +36,7 @@ The eyes of the system, detecting and tracking the Jenga tower through colour an
 | | `/camera/camera/aligned_depth_to_color/image_raw` | Live aligned depth image |
 | **Services** | (none) | no current services |
 
+
 ### Inputs & Outputs
 
 - **Inputs**
@@ -45,6 +47,8 @@ The eyes of the system, detecting and tracking the Jenga tower through colour an
   - Tower state JSON (`/top_layer_state`)
   - Block lstates (`/jenga/block_states`)
   - Topple status JSON (`/tower_topple_status`)
+
+---
 
 ### Independent Testing
 1. **Preperation** 
@@ -57,7 +61,7 @@ The eyes of the system, detecting and tracking the Jenga tower through colour an
 3. **Tower analysis** 
    - Ensure that `TOWER_ANALYSIS = True` in the config file and verify that the terminal printed tower depth and offset are correct using a ruler.
 5. **Tower Structure** 
-  - Ensure that `BLOCK_ANALYSIS = True` in the config file and check that either the terminal output or the "layer analysis" window are correct.
+   - Ensure that `BLOCK_ANALYSIS = True` in the config file and check that either the terminal output or the "layer analysis" window are correct.
 6. **Topic Check** 
    - Confirm /top_layer_state publishes valid JSON while the tower is visible.
 7. **Block analysis** 

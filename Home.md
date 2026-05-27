@@ -132,6 +132,7 @@ Robot control, visualisation, and motion planning nodes will activate allowing f
 The GUI will launch with a banner titled **"JENGA Tower Interface"**, displaying:
 - A live colour camera feed
 - A robot state string (defaults to `"No Robot State received"`)
-- A sidebar containing **Gripper Overrides**, **Next Goal** selection, and the **ESTOP** button
+- A sidebar containing **Gripper Overrides**, **Next Goal** selection, **Simulation** launcher, and the **ESTOP** button
+
 
 ---

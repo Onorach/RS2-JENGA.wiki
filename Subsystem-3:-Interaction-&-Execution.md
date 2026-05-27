@@ -4,15 +4,14 @@
 
 Type | Name | Detail
 -- | -- | --
-Files | GUI.py | Main interface
-  | realsense_gui_node | ROS2 node backing the GUI
-Custom Messages | jenga_interfaces.msg.JengaBlockStates | Block state message type consumed from /jenga/block_states
-Published Topics | /ee_override_array | Int8MultiArray - gripper state overrides ([Close, Open, Release])
-  | /selected_goal | Int8MultiArray - 2×3 matrix encoding pick and place coordinates: [[pick_layer, pick_pos, pick_block_id], [place_layer, place_pos, 0]]
-Subscribed Topics | /camera/camera/color/image_raw | Live camera feed
-  | /robot_state | Robot status strings
-  | /jenga/block_states | JengaBlockStates - full tower block state including layer, position, colour, and ID
-Services | /estop | std_srvs/srv/SetBool - halts all arm movement
+Files | `GUI.py` | Main interface
+  | `realsense_gui_node` | ROS2 node backing the GUI
+Published Topics | `/ee_override_array` | `Int8MultiArray` - gripper state overrides (`[Close, Open, Release]`)
+  | `/selected_goal` | `Int8MultiArray` - 2×3 matrix encoding pick and place coordinates: `[[pick_layer, pick_pos, pick_block_id], [place_layer, place_pos, 0]]`
+Subscribed Topics | `/camera/camera/color/image_raw` | Live camera feed
+  | `/robot_state` | Robot status strings
+  | `/jenga/block_states` | `JengaBlockStates` - full tower block state including layer, position, colour, and ID
+Services | `/estop` | `std_srvs/srv/SetBool` - halts all arm movement
 
 
 <h3>Inputs &amp; Outputs</h3>
@@ -32,7 +31,7 @@ Services | /estop | std_srvs/srv/SetBool - halts all arm movement
 <li><strong>Preparation</strong> - Ensure the system is running as per "Running the System" on the Home page.</li>
 <li><strong>Gripper Override</strong> - Click <code>"Close"</code>, <code>"Open"</code>, or <code>"Release"</code> in the <strong>Gripper Overrides</strong> section and observe the robot end-effector respond in simulation or on the physical arm.</li>
 <li><strong>Camera Feed</strong> - Change something in the camera's field of view and confirm the live feed updates inside the GUI.</li>
-<li><strong>Goal Selection</strong> - Click an occupied block button in the <strong>Next Goal</strong> grid (Step 1: Pick). Then click an empty slot on the highlighted placement layer (Step 2: Place). Verify the status label updates through both steps and that a goal matrix is published.</li>
+<li><strong>Goal Selection</strong> - Click an occupied block button in the <strong>Next Goal</strong> grid (Step 1: Pick). Then click an empty slot on the highlighted placement layer (Step 2: Place). Verify the label updates through both steps and that a goal matrix is published.</li>
 <li><strong>Software ESTOP</strong> - Click the ESTOP button and confirm it turns red with <code>"ESTOP TRIPPED"</code>. Verify arm movement pauses in simulation or real life. Click again to disengage and confirm the button returns to green with <code>"SYSTEM ENGAGED"</code>.</li>
 <li><strong>RViz Simulation</strong> - Click <code>"Launch RViz Simulation"</code> and confirm an external RViz window opens sourced from <code>~/ros2_ws/src/RS2-JENGA/install/setup.bash</code>.</li>
 </ol>
@@ -41,7 +40,7 @@ Services | /estop | std_srvs/srv/SetBool - halts all arm movement
 <ul>
 <li><strong>Service Dependency:</strong> The ESTOP button will report <code>"Service not available"</code> if the motion control node providing the <code>/estop</code> server is not running.</li>
 <li><strong>USB 3.0 Requirement:</strong> High-resolution RealSense streams require a USB 3.0 connection to avoid frame drop timeouts.</li>
-<li><strong>Layer 6 (TOP) is virtual:</strong> Layer 6 in the goal grid is not reported by perception — it is inferred by the GUI's transit tracking logic. A block appears on Layer 6 only after it disappears from <code>/jenga/block_states</code> (i.e. has been lifted), and is removed once perception reports it again at its new position.</li>
+<li><strong>Layer 7 (L6) is virtual:</strong> Layer 6 in the goal grid is not reported by perception — it is inferred by the GUI's transit tracking logic. A block appears on Layer 6 only after it disappears from <code>/jenga/block_states</code> (i.e. has been lifted), and is removed once perception reports it again at its new position.</li>
 <li><strong>Workspace Path Hardcoded:</strong> The RViz launcher assumes the workspace is at <code>~/ros2_ws/src/RS2-JENGA/</code>. Update <code>ws_setup</code> in <code>launch_rviz_simulation()</code> if the workspace is located elsewhere.</li>
 </ul>
 <h3>Troubleshooting</h3>
